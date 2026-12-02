@@ -3,7 +3,7 @@
   vim = {
     notes.neorg = {
       enable = true;
-      setupOpts = {
+      setupOpts.load = {
         "core.defaults" = { };
         "core.concealer" = { };
         "core.dirman".config = {

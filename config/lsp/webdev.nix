@@ -20,4 +20,7 @@
     presets.prettier.enable = true;
     setupOpts.formatters_by_ft.html = [ "prettier" ];
   };
+
+  # Highlight Nunjucks files by faking their filetype.
+  vim.filetype.extension.njk = "htmldjango";
 }

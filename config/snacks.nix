@@ -65,7 +65,7 @@
       (pickerBind "R" "LSP References" "Snacks.picker.lsp_references()")
       (pickerBind "S" "LSP Symbols" "Snacks.picker.lsp_symbols()")
 
-      (zenBind "z" "Toggle Zen Mode" "Snacks.zen()")
-      (zenBind "Z" "Toggle Zen Mode" "Snacks.zen.zoom()")
+      (zenBind "z" "Toggle Zen" "Snacks.zen()")
+      (zenBind "Z" "Toggle Zoom" "Snacks.zen.zoom()")
     ];
 }

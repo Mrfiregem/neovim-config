@@ -1,4 +1,4 @@
-{
+{ lib, pkgs, ... }: {
   vim = {
     languages = {
       astro.enable = true;
@@ -9,7 +9,6 @@
       html = {
         enable = true;
         extraDiagnostics.enable = true;
-        lsp.servers = [ "emmet-ls" ];
         # NVF doesn't respect the HTML formatter if an
         # LSP is enabled, so we configure prettier below.
         format.enable = false;
@@ -29,6 +28,31 @@
     lsp = {
       # Enable Tailwind language server.
       presets.tailwindcss-language-server.enable = true;
+
+      # Configure emmet-language-server instead of abandoned emmet-ls.
+      servers.emmet-language-server = {
+        enable = true;
+        cmd = [
+          (lib.getExe pkgs.emmet-language-server)
+          "--stdio"
+        ];
+        filetypes = [
+          "astro"
+          "css"
+          "eruby"
+          "html"
+          "htmlangular"
+          "htmldjango"
+          "javascriptreact"
+          "less"
+          "sass"
+          "scss"
+          "svelte"
+          "typescriptreact"
+          "vue"
+        ];
+        root_markers = [ ".git" ];
+      };
     };
   };
 }

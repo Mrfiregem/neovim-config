@@ -18,8 +18,10 @@
     formatter.conform-nvim = {
       enable = true;
       presets.prettier.enable = true;
-      setupOpts.formatters_by_ft.html = [ "prettier" ];
-      setupOpts.formatters_by_ft.htmldjango = [ "prettier" ];
+      setupOpts.formatters_by_ft = {
+        html = [ "prettier" ];
+        htmldjango = [ "prettier" ];
+      };
     };
 
     # Highlight Nunjucks files by faking their filetype.
